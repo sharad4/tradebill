@@ -18,7 +18,7 @@ class EventTest extends TestCase
 
         $this->getJson('/api/events')
             ->assertStatus(200)
-            ->assertJsonStructure(['success', 'data' => ['data']]);
+            ->assertJsonStructure(['success' => true, 'data' => ['data']]);
     }
 
     public function test_events_can_be_filtered_by_title(): void
