@@ -19,7 +19,7 @@ class BookingFactory extends Factory
     public function definition(): array
     {
       return [
-            'user_id'   => User::factory()->customer(),
+            'user_id'   => User::factory(),
             'ticket_id' => Ticket::factory(),
             'quantity'  => fake()->numberBetween(1, 5),
             'status'    => fake()->randomElement(['pending', 'confirmed', 'cancelled']),

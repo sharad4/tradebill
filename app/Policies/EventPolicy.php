@@ -41,7 +41,7 @@ class EventPolicy
             return true;
         }
 
-        return $user->isOrganizer() && $event->created_by = $user->id;
+        return $user->isOrganizer() && $event->created_by === $user->id;
     }
 
     /**

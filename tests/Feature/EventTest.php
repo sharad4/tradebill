@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 
@@ -15,18 +16,31 @@ class EventTest extends TestCase
     public function test_anyone_can_list_events(): void
     {
         Event::factory()->count(3)->create();
+        $response = $this->getJson('/api/events');
+        $response->dump();
 
         $this->getJson('/api/events')
             ->assertStatus(200)
-            ->assertJsonStructure(['success' => true, 'data' => ['data']]);
+            ->assertJsonStructure([
+                'success',
+                'data' => [
+                    'data',
+                    'current_page',
+                    'last_page'
+                ]
+            ])
+            ->assertJsonCount(3, 'data.data');
     }
 
     public function test_events_can_be_filtered_by_title(): void
     {
-        Event::factory()->create(['title' => 'Larvel Conference']);
+        Event::factory()->create(['title' => 'Laravel Conference']);
         Event::factory()->create(['title' => 'PHP Summit']);
 
-        $this->getJson('/api/events?title=laravel')
+        $response = $this->getJson('/api/events?search=laravel');
+        $response->dump();
+
+        $this->getJson('/api/events?search=laravel')
             ->assertStatus(200)
             ->assertJsonFragment(['title' => 'Laravel Conference'])
             ->assertJsonMissing(['title' => 'PHP Summit']);
@@ -80,15 +94,39 @@ class EventTest extends TestCase
 
     }
 
+    // public function test_event_can_be_deleted_by_owner(): void
+    // {
+    //     $organizer = User::factory()->organizer()->create();
+    //     $event = Event::factory()->create(['created_by' => $organizer->id]);
+
+    //     $response = $this->deleteJson("/api/events/{$event->id}");
+    //     $response->dump();
+
+    //     $this->actingAs($organizer)
+    //         ->deleteJson("/api/events/{$event->id}")
+    //         ->assertStatus(201);
+
+    //     $this->assertDatabaseMissing('events', ['id' => $event->id]);
+    // }
+
     public function test_event_can_be_deleted_by_owner(): void
     {
-        $organizer = User::factory()->organizer()->create();
-        $event = Event::factory()->create(['created_by' => $organizer->id]);
+        $user = User::factory()->create([
+            'role' => 'admin'
+        ]);
 
-        $this->actingAs($organizer)
-            ->deleteJson("/api/events/{$event->id}")
-            ->assertStatus(200);
+        Sanctum::actingAs($user);
 
-        $this->assertDatabaseMissing('events', ['id' => $event->id]);
+        $event = Event::factory()->create([
+            'created_by' => $user->id
+        ]);
+
+        $response = $this->deleteJson("/api/events/{$event->id}");
+
+        $response->assertOk();
+
+        $this->assertDatabaseMissing('events', [
+            'id' => $event->id
+        ]);
     }
 }

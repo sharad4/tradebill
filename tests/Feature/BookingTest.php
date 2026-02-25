@@ -63,7 +63,7 @@ class BookingTest extends TestCase
         $this->actingAs($customer)
             ->getJson('/api/bookings')
             ->assertStatus(200)
-            ->assertJsonStructure(['data' => ['data']]);
+            ->assertJsonStructure(['success' ,'data' => ['data']]);
     }
 
     public function test_customer_can_cancel_booking(): void
