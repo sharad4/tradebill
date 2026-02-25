@@ -19,11 +19,17 @@ class BookingFactory extends Factory
     public function definition(): array
     {
       return [
-            'user_id'   => User::factory(),
+           // 'user_id'   => User::factory()->customer(),
             'ticket_id' => Ticket::factory(),
-            'quantity'  => fake()->numberBetween(1, 5),
-            'status'    => fake()->randomElement(['pending', 'confirmed', 'cancelled']),
+            'quantity'  => $this->faker->numberBetween(1, 5),
+            'status'    => $this->faker->randomElement(['pending', 'confirmed', 'cancelled']),
         ];
+
+        // return [
+        //     'ticket_id' => Ticket::factory(),
+        //     'quantity'  => $this->faker->numberBetween(1, 5),
+        //     'status'    => $this->faker->randomElement(['pending', 'confirmed', 'cancelled']),
+        // ];
     }
 
     public function confirmed(): static

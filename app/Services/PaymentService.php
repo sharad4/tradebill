@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use app\Models\Booking;
+use App\Models\Booking;
 use App\Models\Payment;
 use Illuminate\Support\Str;
 
@@ -16,7 +16,7 @@ class PaymentService
             'booking_id'    => $booking->id,
             'amount'        => $booking->ticket->price * $booking->quantity,
             'status'    => $simulatedSuccess ? 'success' : 'failed',
-            'trnasaction_ref' => 'TXN-' . strtoupper(Str::random(12)),
+            'transaction_ref' => 'TXN-' . strtoupper(Str::random(12)),
         ]);
 
         if ($simulatedSuccess) {

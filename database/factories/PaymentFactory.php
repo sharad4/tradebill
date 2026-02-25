@@ -20,7 +20,7 @@ class PaymentFactory extends Factory
     {
         return [
             'booking_id'      => Booking::factory()->confirmed(),
-            'amount'          => fake()->randomFloat(2, 20, 1000),
+            'amount'          => $this->faker->randomFloat(2, 20, 1000),
             'status'          => 'success',
             'transaction_ref' => 'TXN-' . strtoupper(Str::random(12)),
         ];

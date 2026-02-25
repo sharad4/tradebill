@@ -19,12 +19,21 @@ class EventFactory extends Factory
     {
         $cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio'];
 
+        // return [
+        //     'title'       => fake()->sentence(4),
+        //     'description' => fake()->paragraph(),
+        //     'date'        => fake()->dateTimeBetween('+1 week', '+6 months'),
+        //     'location'    => fake()->randomElement($cities) . ', ' . fake()->stateAbbr(),
+        //     'created_by'  => User::factory()->organizer(),
+        // ];
+
         return [
-            'title'       => fake()->sentence(4),
-            'description' => fake()->paragraph(),
-            'date'        => fake()->dateTimeBetween('+1 week', '+6 months'),
-            'location'    => fake()->randomElement($cities) . ', ' . fake()->stateAbbr(),
+            'title'       => $this->faker->sentence(4),
+            'description' => $this->faker->paragraph(),
+            'date'        => $this->faker->dateTimeBetween('+1 week', '+6 months'),
+            'location'    => $this->faker->randomElement($cities) . ', ' . $this->faker->stateAbbr(),
             'created_by'  => User::factory()->organizer(),
         ];
+    
     }
 }

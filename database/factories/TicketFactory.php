@@ -21,9 +21,9 @@ class TicketFactory extends Factory
 
         return [
             'event_id' => Event::factory(),
-            'type'     => fake()->randomElement($types),
-            'price'    => fake()->randomFloat(2, 10, 500),
-            'quantity' => fake()->numberBetween(50, 500),
+            'type'     => $this->faker->randomElement($types),
+            'price'    => $this->faker->randomFloat(2, 10, 500),
+            'quantity' => $this->faker->numberBetween(50, 500),
         ];
     }
 }

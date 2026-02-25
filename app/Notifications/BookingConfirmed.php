@@ -65,7 +65,7 @@ class BookingConfirmed extends Notification implements ShouldQueue
             'booking_id' => $this->booking->id,
             'event_id' => $event->id,
             'event_name' => $event->title,
-            'message'   => "Your booking for {$event->title} has been confirmet"
+            'message'   => "Your booking for {$event->title} has been confirmed"
         ];
     }
 }

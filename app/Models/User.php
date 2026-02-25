@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -61,12 +62,12 @@ class User extends Authenticatable
 
     public function bookings(): HasMany
     {
-        return $this->hasMany(Payment::class, 'booking_id');
+        return $this->hasMany(Booking::class);
     }
 
-    public function payments(): HasMany
+    public function payments(): HasManyThrough
     {
-        return $this->hasMany(Payment::class, 'booking_id');
+        return $this->hasManyThrough(Payment::class, Booking::class);
     }
 
     public function isAdmin(): bool
@@ -76,7 +77,7 @@ class User extends Authenticatable
 
     public function isOrganizer(): bool
     {
-        return $this->role === 'organiser';
+        return $this->role === 'organizer';
     }
 
     public function isCustomer(): bool

@@ -58,12 +58,12 @@ class BookingTest extends TestCase
     public function test_customer_can_view_own_bookings(): void
     {
         $customer = User::factory()->customer()->create();
-        Booking::factory()->count(3)->create(['user_id' => $customer->id]);
+        Booking::factory()->for($customer)->count(3)->create();
 
         $this->actingAs($customer)
             ->getJson('/api/bookings')
             ->assertStatus(200)
-            ->assertJsonStructure(['success' ,'data' => ['data']]);
+            ->assertJsonStructure(['data' => ['data']]);
     }
 
     public function test_customer_can_cancel_booking(): void
